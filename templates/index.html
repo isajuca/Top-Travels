@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Top Travels</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="shortcut icon" href="../static/images/logotoptravels.png" type="image/x-icon">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Mensagens Flash -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for message in messages %}
+                    <div class="alert">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="container">
+        <h1><img src="../static/images/logotoptravels.png" alt="Top Travels" width="90px"> Top Travels</h1>
+
+        <div class="desc-box">
+            Descubra o lugar ideal para a sua viagem!
+        </div>
+
+        <form method="POST">
+            <div class="form-group">
+                <label>Digite o país que deseja descobrir...</label>
+                <input type="text" name="pais" placeholder="Ex: Alemanha, França, Japão..." required>
+            </div>
+
+            <button type="submit">Buscar País</button>
+        </form>
+
+        {% if resultado %}
+            <div class="resultado">
+                <h2>Resultado da Busca</h2>
+                
+                <div class="country-card">
+                    <div class="country-flag">
+                        <img src="{{ resultado.bandeira }}" alt="Bandeira de {{ resultado.pais }}">
+                        <span class="flag-label">Bandeira Oficial</span>
+                    </div>
+                    
+                    <div class="country-info">
+                        <div class="info-item">
+                            <span class="info-icon">🌆</span>
+                            <span class="info-label">País</span>
+                            <span class="info-value">{{ resultado.pais }}</span>
+                        </div>
+                        
+                        <div class="info-item">
+                            <span class="info-icon">🚩</span>
+                            <span class="info-label">Capital</span>
+                            <span class="info-value">{{ resultado.capital }}</span>
+                        </div>
+                        
+                        <div class="info-item">
+                            <span class="info-icon">📌</span>
+                            <span class="info-label">Região</span>
+                            <span class="info-value">{{ resultado.regiao }}</span>
+                        </div>
+                        
+                        <div class="info-item">
+                            <span class="info-icon">💵</span>
+                            <span class="info-label">Moeda</span>
+                            <span class="info-value">{{ resultado.moeda }}</span>
+                        </div>
+                        
+                        <div class="info-item">
+                            <span class="info-icon">🔗</span>
+                            <span class="info-label">Idioma</span>
+                            <span class="info-value">{{ resultado.idioma }}</span>
+                        </div>
+                        
+                        <div class="info-item">
+                            <span class="info-icon">👨‍👩‍👧</span>
+                            <span class="info-label">População</span>
+                            <span class="info-value">{{ resultado.populacao|format_number }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Maps Embed -->
+                <div class="map-container">
+            <h3>📍 Localização de {{ resultado.pais }}</h3>
+            <iframe 
+                class="map-frame"
+                src="https://maps.google.com/maps?q={{ resultado.pais }}&output=embed"
+                allowfullscreen>
+            </iframe>
+            <p style="padding: 10px; margin: 0; background: #f7fafc; color: #718096; font-size: 0.9rem;">
+                Fonte: Google Maps
+            </p>
+        </div>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
